@@ -7,6 +7,7 @@ const news = defineCollection({
     date: z.coerce.date(),
     summary: z.string(),
     pinned: z.boolean().optional(),
+    url: z.string().url().optional(),
   }),
 });
 
@@ -27,6 +28,8 @@ const publications = defineCollection({
     year: z.number(),
     category: z.enum(["preprint", "in-preparation", "report"]),
     status: z.string().optional(),
+    url: z.string().url().optional(),
+    bibtex: z.string().optional(),
     pdf: z.string().optional(),
   }),
 });

@@ -21,9 +21,9 @@ const publications = await Promise.all(
 );
 
 const sections = [
+  { heading: "Preprints", key: "preprint" },
   { heading: "Manuscripts in Preparation", key: "in-preparation" },
   { heading: "Selected Academic Writing", key: "report" },
-  { heading: "Preprints", key: "preprint" },
 ] as const;
 ---
 
@@ -57,16 +57,28 @@ const sections = [
                     ? `${entry.data.venue} (${entry.data.year}).`
                     : `${entry.data.venue} (${entry.data.year})${entry.data.status ? ` - ${entry.data.status}` : ""}`}
                 </p>
-                {entry.data.pdf && (
-                  <p>
-                    <a
-                      class="button-link"
-                      href={withBase(entry.data.pdf)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View PDF
-                    </a>
+                {(entry.data.url || entry.data.pdf || entry.data.bibtex) && (
+                  <p class="paper-links">
+                    {entry.data.url && (
+                      <a class="button-link" href={entry.data.url}>
+                        View on arXiv
+                      </a>
+                    )}
+                    {entry.data.pdf && (
+                      <a
+                        class="button-link"
+                        href={withBase(entry.data.pdf)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View PDF
+                      </a>
+                    )}
+                    {entry.data.bibtex && (
+                      <a href={withBase(entry.data.bibtex)} download>
+                        Download BibTeX
+                      </a>
+                    )}
                   </p>
                 )}
                 <div class="prose">
@@ -80,3 +92,12 @@ const sections = [
     })
   }
 </BaseLayout>
+
+<style>
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+</style>

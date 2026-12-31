@@ -4,3 +4,7 @@ summary: "This project studies which assignments of the eight three-body full co
 keywords: []
 order: 1
 ---
+
+**Preprint** · Xiangyu Ma and Jaeha Lee,
+[Fixed-Measurement Quantum Realizability in the Tripartite Bell Scenario](https://arxiv.org/abs/2612.48358),
+arXiv:2612.48358 [quant-ph] (2026).
